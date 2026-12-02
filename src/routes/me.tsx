@@ -19,6 +19,7 @@ function Me() {
             height={500}
             className="order-first aspect-4/5 w-full max-w-44 rounded-md bg-bone-300 object-cover md:order-0 md:col-start-1 md:row-start-1"
           />
+          <title>Romeo Alamele</title>
 
           <div className="space-y-4 text-base leading-relaxed text-teal-900 md:col-start-2 md:row-start-1">
             <div className="space-y-4 text-base leading-relaxed text-teal-900 md:order-0">

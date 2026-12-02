@@ -11,7 +11,7 @@ export const Route = createFileRoute("/projects")({
         <p className="max-w-prose text-sm text-teal-700">
           Mostly static UIs so far, but a project is a project.
         </p>
-        <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="grid w-full grid-cols-1 items-start gap-3 sm:grid-cols-2">
           {AllProjects.map((p, i) => (
             <Reveal key={p.name} delay={(i % 2) * 70}>
               <ProjectCard key={p.name} {...p} showDesc />

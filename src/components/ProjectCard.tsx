@@ -1,3 +1,4 @@
+import { useEffect, useId, useRef, useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowUpRight01Icon, SourceCodeIcon } from "@hugeicons/core-free-icons";
 import type { Project } from "../data/projects";
@@ -14,6 +15,28 @@ export function ProjectCard({
   image,
   showDesc = false,
 }: ProjectCardProps) {
+  const descId = useId();
+  const descRef = useRef<HTMLParagraphElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [overflowing, setOverflowing] = useState(false);
+
+  useEffect(() => {
+    const el = descRef.current;
+    if (!el || !desc) return;
+
+    const check = () => {
+      // While expanded there is nothing hidden, so keep the last collapsed
+      // measurement instead of overwriting it.
+      if (expanded) return;
+      setOverflowing(el.scrollHeight > el.clientHeight + 1);
+    };
+
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [desc, expanded]);
+
   return (
     <article className="space-y-2 rounded-md bg-bone-200/50 p-2">
       <div className="flex items-center justify-between">
@@ -54,7 +77,31 @@ export function ProjectCard({
       </div>
 
       {showDesc && desc && (
-        <p className="line-clamp-3 text-sm text-teal-700">{desc}</p>
+        <div className="flex h-[4.75rem] flex-col">
+          <p
+            ref={descRef}
+            id={descId}
+            tabIndex={expanded ? 0 : -1}
+            className={`h-[3.75rem] shrink-0 text-sm text-teal-700 ${
+              expanded
+                ? "overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
+                : "overflow-hidden"
+            }`}
+          >
+            {desc}
+          </p>
+          {overflowing && (
+            <button
+              type="button"
+              aria-expanded={expanded}
+              aria-controls={descId}
+              onClick={() => setExpanded((value) => !value)}
+              className="mt-auto self-end rounded-sm text-xs font-medium text-teal-700 underline-offset-2 hover:text-teal-900 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
+            >
+              {expanded ? "Show less" : "Read more"}
+            </button>
+          )}
+        </div>
       )}
     </article>
   );
